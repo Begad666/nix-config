@@ -67,6 +67,8 @@
     nixd
     tree
 	  fastfetch
+    htop
+    disktui
   ]);
 
   programs.home-manager.enable = true;

@@ -16,7 +16,7 @@ with lib;
       isNormalUser = true;
       description = "begad";
       extraGroups = mkMerge [
-        [ "networkmanager" "wheel" ]
+        [ "networkmanager" "wheel" "samba" ]
         (mkIf config.modules.utils.persistence.enable [ "docker" ])
       ];
       openssh.authorizedKeys.keys = [

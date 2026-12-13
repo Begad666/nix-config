@@ -16,11 +16,13 @@
   services-openssh = import ./services/openssh.nix;
   services-pds = import ./services/pds.nix;
   services-postgresql = import ./services/postgresql.nix;
+  services-rustdesk = import ./services/rustdesk.nix;
   services-samba = import ./services/samba.nix;
   services-vikunja = import ./services/vikunja.nix;
 
   # Utility modules
   utils-i18n = import ./utils/i18n.nix;
+  utils-intel-graphics = import ./utils/intel-graphics.nix;
   utils-nvidia = import ./utils/nvidia.nix;
   utils-secrets = import ./utils/secrets.nix;
   utils-persistence = import ./utils/persistence.nix;

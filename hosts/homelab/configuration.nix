@@ -24,17 +24,19 @@
     gaming.steam.enable = true;
     services.cloudflared.enable = true;
     services.docker.enable = true;
+    services.rustdesk.enable = true;
     services.openssh.enable = true;
     # services.postgresql.enable = true;
 	  services.samba.enable = true;
     # services.vikunja.enable = true;
     utils.i18n.enable = true;
-    utils.nvidia.enable = true;
+    utils.intel-graphics.enable = true;
+    # utils.nvidia.enable = true;
     utils.secrets.enable = true;
     utils.users.begad.enable = true;
     utils.persistence = {
       enable = true;
-      directories = [ "/data/coolify" ];
+      directories = [ "/data/coolify" "/data/public_share" ];
     };
   };
 
@@ -141,17 +143,17 @@
     privateKeyFile = config.sops.secrets.wg_home_private_key.path;
 
     peers = [
-      {
-        publicKey = "U9XjnbL6gNjCj9fuRGAiql9S2sIvZFvq5wyimJzdtTo=";
+      # {
+      #   publicKey = "U9XjnbL6gNjCj9fuRGAiql9S2sIvZFvq5wyimJzdtTo=";
 
-        endpoint = "vps.begad.net:51820";
+      #   endpoint = "vps.begad.net:51820";
 
-        allowedIPs = [ "10.0.0.0/24" ];
+      #   allowedIPs = [ "10.0.0.0/24" ];
 
-        # CRITICAL FOR CGNAT: Send a keepalive packet every 25 seconds
-        # to prevent the router from dropping the inbound NAT connection map.
-        persistentKeepalive = 25;
-      }
+      #   # CRITICAL FOR CGNAT: Send a keepalive packet every 25 seconds
+      #   # to prevent the router from dropping the inbound NAT connection map.
+      #   persistentKeepalive = 25;
+      # }
     ];
   };
 

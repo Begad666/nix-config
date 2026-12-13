@@ -27,24 +27,25 @@ with lib;
           #"use sendfile" = "yes";
           #"max protocol" = "smb2";
           # note: localhost is the ipv6 localhost ::1
+          "server smb encrypt" = "required";
           "hosts allow" = "192.168.0. 127.0.0.1 localhost";
           "hosts deny" = "0.0.0.0/0";
           "guest account" = "nobody";
           "map to guest" = "bad user";
         };
         "public" = {
-          "path" = "/run/mount/secondary/public";
+          "path" = "/data/public_share";
           "browseable" = "yes";
           "read only" = "no";
           "guest ok" = "yes";
-          "create mask" = "0644";
-          "directory mask" = "0755";
+          "create mask" = "0664";
+          "directory mask" = "0775";
           "force user" = "nobody";
           "force group" = "nogroup";
         };
         "private" = {
-          "path" = "/run/mount/secondary/private";
-          "browseable" = "yes";
+          "path" = "/run/mount/wdp/private";
+          "browseable" = "false";
           "read only" = "no";
           "guest ok" = "no";
           "create mask" = "0644";
